@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PDF Compressor</title>
+    <meta name="description" content="Aplikasi Kompres PDF" />
+    <meta
+      name="keywords"
+      content="pdf, compressor, pdf compressor, kompres, kompres pdf,"
+    />
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Favicon -->
+    <link rel="icon" href="img/logo.png" />
+    <!-- Custom -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="bg-gradient-to-br from-indigo-50 to-white min-h-screen flex items-center justify-center p-4"
+  >
+    <div
+      class="w-full max-w-2xl bg-white shadow-xl rounded-2xl p-6 border border-slate-100"
+    >
+      <header class="mb-6 text-center">
+        <div class="flex items-center justify-center">
+          <h1 class="text-3xl font-bold text-indigo-600">PDF Compressor</h1>
+        </div>
+        <p class="text-md text-slate-700 mt-2">
+          Unggah file PDF Anda, lalu klik
+          <span class="font-medium text-slate-900">Kompres</span>.
+        </p>
+      </header>
+
+      <main>
+        <!-- Upload area -->
+        <div
+          id="dropzone"
+          class="border-2 border-dashed border-indigo-200 rounded-xl p-8 text-center cursor-pointer hover:bg-indigo-50 transition"
+        >
+          <input
+            id="fileInput"
+            type="file"
+            accept="application/pdf"
+            class="hidden"
+          />
+          <div class="flex flex-col items-center space-y-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-10 w-10 text-indigo-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4v16m8-8H4"
+              />
+            </svg>
+            <p id="dzText" class="text-slate-600 font-medium">
+              Klik atau seret file PDF ke sini
+            </p>
+            <p class="text-sm text-slate-600">Maksimal 1 file • Format PDF</p>
+          </div>
+        </div>
+
+        <!-- Status & Progress -->
+        <div class="mt-6 text-center">
+          <div id="status" class="text-sm text-slate-800">Belum ada file.</div>
+          <div id="progressWrapper" class="mt-3 hidden">
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div
+                id="progress"
+                class="h-2 rounded-full"
+                style="
+                  width: 0%;
+                  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+                "
+              ></div>
+            </div>
+            <div id="progressText" class="text-xs text-slate-500 mt-2"></div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-6 flex flex-wrap gap-2 justify-center">
+          <button
+            id="compressBtn"
+            class="px-6 py-2 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700 transition"
+          >
+            Kompres
+          </button>
+          <a
+            id="downloadLink"
+            class="px-6 py-2 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700 transition hidden"
+            download="compressed.pdf"
+            >Download</a
+          >
+          <button
+            id="resetBtn"
+            class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition"
+          >
+            Reset
+          </button>
+        </div>
+      </main>
+
+      <footer class="mt-8 text-center text-xs text-slate-700">
+        PDF Compressor By Lyntom • Catatan: teks tidak bisa dicopy setelah
+        dikompres.
+      </footer>
+    </div>
+
+    <!-- pdf.js -->
+    <script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script>
+      window.pdfjsLib = window["pdfjs-dist/build/pdf"];
+    </script>
+    <!-- jsPDF -->
+    <script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <!-- Custom -->
+    <script src="js/custom.js"></script>
+  </body>
+</html>
